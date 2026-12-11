@@ -25,7 +25,9 @@ export default function App() {
 
   useEffect(() => writeStored('punanovstore-react-cart', cart), [cart]);
   useEffect(() => writeStored('punanovstore-react-favorites', favorites), [favorites]);
-  useEffect(() => window.scrollTo(0, 0), [location.pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   function changeQuantity(id, delta) {
     setCart(current => {
